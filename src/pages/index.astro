@@ -1,16 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
-import "../styles/style.css";
+import DiscordProfile from "../components/DiscordProfile.astro";
 import SocialCard from '../components/SocialCard.astro';
 ---
 
 <Layout title="Manti's website" >
 	<div class="centerized-items">
 		<h1>Hello, Welcome to my website</h1>
-		<div class="discord-iframe-container">
-			<iframe class="discord-widget" title="User Embed" src="https://widgets.vendicated.dev/user?id=287555395151593473&amp;theme=dark&amp;banner=true&amp;full-banner=true&amp;rounded-corners=false&amp;discord-icon=true"></iframe>
-		</div>
+		<DiscordProfile />
 
 		<p class="introduction center-text">
 			I am a random hobbyist programmer who does all kinds of random stuff as I get bored
@@ -57,7 +55,7 @@ import SocialCard from '../components/SocialCard.astro';
 		</ul>
 
 		<h2>My Socials</h2>
-		<ul class="link-card-grid">
+		<ul role="list" class="link-card-grid social-card-grid">
 			<SocialCard
 				href="https://steamcommunity.com/id/mantikafasi/"
 				title="Steam"
@@ -84,13 +82,5 @@ import SocialCard from '../components/SocialCard.astro';
 				imagePath="Telegram.svg"
 			/>
 		</ul>
-	</div>
-
-	<!-- Persistent ReviewDB Sidebar -->
-	<div class="floating-reviewdb-container">
-		<div class="reviewdb-floating-header">
-			<span>Profile Reviews</span>
-		</div>
-		<iframe class="reviewdb-widget" src="https://reviewdb.mantikafasi.dev/widget/287555395151593473" title="ReviewDB Reviews"></iframe>
 	</div>
 </Layout>

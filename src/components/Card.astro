@@ -22,11 +22,18 @@ const { href, title, body } = Astro.props;
 <style>
 	.link-card {
 		margin: 0;
+		padding: 0;
+	}
+
+	.link-card a {
+		display: block;
+		height: 100%;
 		padding: 1rem;
 	}
 
 	.link-card h2 {
 		margin: 0 0 0.5rem;
+		font-size: 1.2rem;
 	}
 
 	.link-card h2 span {

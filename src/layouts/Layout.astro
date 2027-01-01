@@ -1,4 +1,6 @@
 ---
+import "../styles/style.css";
+
 export interface Props {
 	title: string;
 }
@@ -10,17 +12,27 @@ const { title } = Astro.props;
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.jpg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/jpeg" href="/favicon.jpg" />
 		<link href="/styles/pico.min.css" rel="stylesheet" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
 	<body>
-		<slot />
+		<div class="site-shell">
+			<main class="site-main">
+				<slot />
+			</main>
+			<aside id="reviews" class="floating-reviewdb-container" aria-label="Profile reviews">
+				<div class="reviewdb-floating-header">
+					<span>Profile Reviews</span>
+					<a href="https://reviewdb.mantikafasi.dev/users/287555395151593473">View all</a>
+				</div>
+				<iframe class="reviewdb-widget" src="https://reviewdb.mantikafasi.dev/widget/287555395151593473" title="ReviewDB Reviews"></iframe>
+			</aside>
+			<footer class="site-footer">
+				<a href="https://github.com/mantikafasi/mantikafasi.dev">Source Code</a>
+			</footer>
+		</div>
 	</body>
-
-	<footer class="footer">
-		<a href="https://github.com/mantikafasi/mantikafasi.dev">Source Code</a>
-	</footer>
 </html>

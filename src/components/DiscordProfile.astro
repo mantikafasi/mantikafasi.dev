@@ -1,0 +1,59 @@
+<div class="discord-iframe-container">
+  <iframe
+    class="discord-widget"
+    title="Discord profile"
+    src="https://widgets.vendicated.dev/user?id=287555395151593473&amp;theme=dark&amp;banner=true&amp;full-banner=true&amp;rounded-corners=false&amp;discord-icon=true"
+  ></iframe>
+</div>
+<a class="mobile-review-link" href="#reviews">Read profile reviews ↓</a>
+
+<style>
+  /* The upstream Discord profile always renders at 340 × 192.
+     Reserve its scaled height and scale the entire iframe, not its contents. */
+  .discord-iframe-container {
+    position: relative;
+    width: min(100%, 510px);
+    aspect-ratio: 340 / 192;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  .discord-widget {
+    position: absolute;
+    inset: 0;
+    width: 340px;
+    height: 192px;
+    border: 0;
+    display: block;
+    transform: scale(var(--profile-scale, 1));
+    transform-origin: top left;
+  }
+
+  @media (max-width: 363px) {
+    .discord-widget {
+      transform: scale(var(--profile-scale, 0.75));
+    }
+  }
+
+  @media (min-width: 560px) {
+    .discord-widget {
+      transform: scale(var(--profile-scale, 1.5));
+    }
+  }
+</style>
+
+<script>
+  // Measure the actual available width, including rotation and sidebar changes.
+  for (const container of document.querySelectorAll<HTMLElement>('.discord-iframe-container')) {
+    const resize = () => {
+      container.style.setProperty('--profile-scale', String(container.clientWidth / 340));
+    };
+
+    resize();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resize).observe(container);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+  }
+</script>

@@ -1,19 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import "../styles/style.css";
+import DiscordProfile from "../components/DiscordProfile.astro";
 import UserCard from "../components/UserCard.astro";
 ---
 
 <Layout title="Manti's website">
   <div class="centerized-items">
     <h1>Hello, Welcome to my website</h1>
-    <div class="discord-iframe-container">
-      <iframe
-        class="discord-widget"
-        title="User Embed"
-        src="https://widgets.vendicated.dev/user?id=287555395151593473&theme=dark&banner=true&full-banner=true&rounded-corners=false&discord-icon=true"
-      ></iframe>
-    </div>
+    <DiscordProfile />
 
     <p class="introduction center-text">
       <strong class="introduction">Here are some weird people I know!</strong>
@@ -67,13 +61,5 @@ import UserCard from "../components/UserCard.astro";
         body="Old kotlin extremist. He likes to do everything in kotlin and tried to make a discord client with it, due to his laziness and the horrendeus codebase he created; he gave up. Later he switched into hackintosh and now he's a swift extremist."
       />
     </ul>
-  </div>
-
-  <!-- Persistent ReviewDB Sidebar -->
-  <div class="floating-reviewdb-container">
-    <div class="reviewdb-floating-header">
-      <span>Profile Reviews</span>
-    </div>
-    <iframe class="reviewdb-widget" src="https://reviewdb.mantikafasi.dev/widget/287555395151593473" title="ReviewDB Reviews"></iframe>
   </div>
 </Layout>

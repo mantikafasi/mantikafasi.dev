@@ -20,27 +20,34 @@ const {href, title, imagePath} = Astro.props;
 <style>
     .link-card {
         margin: 0;
-        display: inline;
+        padding: 0;
+        display: block;
     }
     .social-image {
         display: inline;
         width: 24px;
         height: 24px;
+        flex: none;
     }
 
-    [data-theme="dark"], .social-image {
-        filter: invert(1);
+    @media (prefers-color-scheme: dark) {
+        .social-image {
+            filter: invert(1);
+        }
     }
 
     .social-link {
         display: flex;
         align-items: center;
+        gap: 0.65rem;
+        padding: 0.75rem;
+        min-height: 44px;
     }
 
     .social-header {
         display: inline;
         border: unset;
         margin: unset;
-        margin-left: 1rem;
+        font-size: 1rem;
     }
 </style>

@@ -27,12 +27,14 @@ const {href, title, image, body} = Astro.props;
 <style>
     .link-card {
         margin: 0;
-        display: inline;
+        padding: 1rem;
+        display: block;
     }
     .social-image {
         display: inline;
         width: 48px;
         height: 48px;
+        flex: none;
         border-radius: 50%;
     }
 
@@ -45,6 +47,7 @@ const {href, title, image, body} = Astro.props;
         display: inline;
         border: unset;
         margin: unset;
-        margin-left: 1rem;
+        margin-left: 0.75rem;
+        font-size: 1.1rem;
     }
 </style>
